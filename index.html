@@ -1,0 +1,1197 @@
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>巨灾防范知识宣传与灾害动态</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        // 配置Tailwind自定义颜色和字体
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36BFFA',
+                        warning: '#FF7D00',
+                        danger: '#F53F3F',
+                        safe: '#00B42A',
+                        dark: '#1D2129',
+                        light: '#F2F3F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .bg-gradient-overlay {
+                background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7));
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-dark">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fa fa-shield text-primary text-2xl"></i>
+                    <span class="text-xl font-bold text-primary">巨灾防范知识平台</span>
+                </div>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="font-medium text-primary hover:text-primary/80 transition-colors">首页</a>
+                    <a href="#knowledge" class="font-medium text-gray-600 hover:text-primary transition-colors">防范知识</a>
+                    <a href="#disasters" class="font-medium text-gray-600 hover:text-primary transition-colors">灾害动态</a>
+                    <a href="#provinces" class="font-medium text-gray-600 hover:text-primary transition-colors">分省指南</a>
+                    <a href="#about" class="font-medium text-gray-600 hover:text-primary transition-colors">关于我们</a>
+                </nav>
+                
+                <!-- 紧急联系按钮 -->
+                <div class="hidden md:block">
+                    <button class="bg-warning hover:bg-warning/90 text-white px-4 py-2 rounded-lg transition-colors flex items-center">
+                        <i class="fa fa-phone mr-2"></i>
+                        <span>紧急求助 12322</span>
+                    </button>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-gray-600 focus:outline-none">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#home" class="block py-2 font-medium text-primary">首页</a>
+                <a href="#knowledge" class="block py-2 font-medium text-gray-600">防范知识</a>
+                <a href="#disasters" class="block py-2 font-medium text-gray-600">灾害动态</a>
+                <a href="#provinces" class="block py-2 font-medium text-gray-600">分省指南</a>
+                <a href="#about" class="block py-2 font-medium text-gray-600">关于我们</a>
+                <button class="w-full bg-warning hover:bg-warning/90 text-white px-4 py-2 rounded-lg transition-colors flex items-center justify-center">
+                    <i class="fa fa-phone mr-2"></i>
+                    <span>紧急求助 12322</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main>
+        <!-- 首页横幅 -->
+        <section id="home" class="pt-20 md:pt-0 relative h-[80vh] min-h-[600px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <img src="https://picsum.photos/id/1016/1920/1080" alt="自然风光与灾害预防概念图" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-r from-primary/80 to-primary/40"></div>
+            </div>
+            
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-white">
+                <div class="max-w-3xl">
+                    <h1 class="text-[clamp(2rem,5vw,4rem)] font-bold leading-tight text-shadow mb-4">
+                        巨灾防范知识宣传
+                    </h1>
+                    <p class="text-[clamp(1rem,2vw,1.25rem)] text-white/90 mb-8 max-w-2xl">
+                        关注河北、河南、山东、福建、江西五省灾害动态，学习科学防范知识，提高自救互救能力
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#knowledge" class="bg-white text-primary hover:bg-gray-100 px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center">
+                            <i class="fa fa-book mr-2"></i>学习防范知识
+                        </a>
+                        <a href="#disasters" class="bg-warning hover:bg-warning/90 text-white px-6 py-3 rounded-lg font-medium transition-colors inline-flex items-center">
+                            <i class="fa fa-newspaper-o mr-2"></i>查看最新灾害
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 波浪形分隔符 -->
+            <div class="absolute bottom-0 left-0 right-0">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 100" class="w-full h-auto fill-gray-50">
+                    <path d="M0,64L60,69.3C120,75,240,85,360,80C480,75,600,53,720,48C840,43,960,53,1080,58.7C1200,64,1320,64,1380,64L1440,64L1440,100L1380,100C1320,100,1200,100,1080,100C960,100,840,100,720,100C600,100,480,100,360,100C240,100,120,100,60,100L0,100Z"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 重要通知 -->
+        <section class="bg-warning/10 py-4 overflow-hidden">
+            <div class="container mx-auto">
+                <div class="flex items-center">
+                    <div class="bg-warning text-white px-4 py-2 whitespace-nowrap font-medium">
+                        <i class="fa fa-bullhorn mr-2"></i>重要通知
+                    </div>
+                    <div class="relative overflow-hidden flex-1 ml-4">
+                        <div id="noticeTicker" class="flex animate-marquee">
+                            <div class="whitespace-nowrap px-4">近期南方多省市将遭遇强降雨，请注意防范城市内涝和山体滑坡。</div>
+                            <div class="whitespace-nowrap px-4">河北省应急管理厅发布地震应急预案，请市民熟悉避险路线。</div>
+                            <div class="whitespace-nowrap px-4">福建省海洋预报台发布台风蓝色预警，沿海居民请做好防护准备。</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 防护知识卡片 -->
+        <section id="knowledge" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">巨灾防范小知识</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">掌握基本的防灾避险知识，在灾害来临时能有效保护自己和家人的安全</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- 地震防范 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/地震防护.png" alt="地震防范知识" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-earthquake"></i>
+                                </div>
+                                <h3 class="ml-3 text-xl font-semibold">地震防护</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">地震发生时，应迅速躲在桌子等坚固家具下面，用坐垫、枕头等柔软物品保护头部。震后迅速撤离到室外开阔地带。</p>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 洪水防护 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/洪水防护.png" alt="洪水防护知识" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-tint"></i>
+                                </div>
+                                <h3 class="ml-3 text-xl font-semibold">洪水防护</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">洪水来临前，应准备好饮用水、食品、手电筒等应急物品。如被洪水围困，应尽快向屋顶、大树等高处转移。</p>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 台风防护 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/台风防护.png" alt="台风防护知识" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-wind"></i>
+                                </div>
+                                <h3 class="ml-3 text-xl font-semibold">台风防护</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">台风来临前，应加固门窗，清理排水管道。尽量避免外出，远离广告牌、大树等可能倒塌的物体。</p>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 山体滑坡 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/山体滑坡.png" alt="山体滑坡防护知识" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-mountain"></i>
+                                </div>
+                                <h3 class="ml-3 text-xl font-semibold">山体滑坡</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">发现山体有滑动迹象时，应立即向滑坡体两侧的稳定区域撤离。切勿沿滑坡方向逃跑或在滑坡体上停留。</p>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 泥石流 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/泥石流.png" alt="泥石流防护知识" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-volcano"></i>
+                                </div>
+                                <h3 class="ml-3 text-xl font-semibold">泥石流</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">泥石流多发于暴雨或融雪季节，发现异常声音应立即撤离。选择与泥石流流向垂直的高处躲避，切勿顺沟谷方向逃跑。</p>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 应急包准备 -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover">
+                        <div class="h-48 overflow-hidden">
+                            <img src="images/应急包.png" alt="应急包准备知识" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-center mb-3">
+                                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                    <i class="fa fa-medkit"></i>
+                                </div>
+                                <h3 class="ml-3 text-xl font-semibold">应急包准备</h3>
+                            </div>
+                            <p class="text-gray-600 mb-4">家庭应常备应急包，包含饮用水、压缩食品、手电筒、急救药品、重要证件复印件等。定期检查并更新物品有效期。</p>
+                            <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 近期灾害动态 -->
+        <section id="disasters" class="py-16 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">近期灾害动态</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">及时了解河北、河南、山东、福建、江西五省最新灾害情况及应对措施</p>
+                </div>
+                
+                <!-- 灾害时间线 -->
+                <div class="relative">
+                    <!-- 时间线中轴线 -->
+                    <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gray-200 transform md:translate-x-[-0.25rem]"></div>
+                    
+                    <!-- 灾害事件1 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:mt-2">
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full mb-3">河南省</span>
+                                <h3 class="text-xl font-semibold mb-2">强降雨导致部分地区内涝</h3>
+                                <p class="text-gray-500 mb-2">2025年7月15日 - 7月20日</p>
+                                <p class="text-gray-600">河南省自北向南出现大范围持续强降水，部分地区降雨量达200-300毫米，造成郑州、新乡等城市出现内涝，部分路段交通中断。</p>
+                                <div class="mt-4">
+                                    <span class="inline-block px-2 py-1 bg-safe/10 text-safe text-xs rounded mr-2">已启动Ⅲ级应急响应</span>
+                                    <span class="inline-block px-2 py-1 bg-warning/10 text-warning text-xs rounded">转移群众1.2万人</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 时间点标记 -->
+                            <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-primary rounded-full transform -translate-x-1/2 md:translate-x-[-0.5rem] z-10"></div>
+                            
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="rounded-lg overflow-hidden shadow-md">
+                                    <img src="images/河南内涝.png" alt="河南强降雨情况" class="w-full h-48 object-cover">
+                                </div>
+                                <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-medium mb-2 flex items-center">
+                                        <i class="fa fa-lightbulb-o text-warning mr-2"></i>防护建议
+                                    </h4>
+                                    <p class="text-gray-600 text-sm">尽量减少外出，远离低洼地带和河道。开车遇到积水不要强行通过。居住在低洼地区的居民应提前做好转移准备。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 灾害事件1 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:mt-2">
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full mb-3">福建省</span>
+                                <h3 class="text-xl font-semibold mb-2">台风"海燕"影响沿海地区</h3>
+                                <p class="text-gray-500 mb-2">2025年7月8日 - 7月10日</p>
+                                <p class="text-gray-600">台风"海燕"在福建莆田沿海登陆，带来大风和强降雨，最大风力达12级，部分沿海地区出现风暴潮，农作物受损严重。</p>
+                                <div class="mt-4">
+                                    <span class="inline-block px-2 py-1 bg-safe/10 text-safe text-xs rounded mr-2">已启动II级应急响应</span>
+                                    <span class="inline-block px-2 py-1 bg-warning/10 text-warning text-xs rounded">转移群众3.5万人</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 时间点标记 -->
+                            <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-primary rounded-full transform -translate-x-1/2 md:translate-x-[-0.5rem] z-10"></div>
+                            
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="rounded-lg overflow-hidden shadow-md">
+                                    <img src="images/台风海燕.png" alt="福建台风情况" class="w-full h-48 object-cover">
+                                </div>
+                                <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-medium mb-2 flex items-center">
+                                        <i class="fa fa-lightbulb-o text-warning mr-2"></i>防护建议
+                                    </h4>
+                                    <p class="text-gray-600 text-sm">加固门窗，清理阳台杂物。尽量留在室内，避免外出。沿海地区居民应关注风暴潮预警，必要时及时转移。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- 灾害事件3 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-8 md:mb-0 md:mt-2">
+                                <span class="inline-block px-3 py-1 bg-primary/10 text-primary text-sm font-medium rounded-full mb-3">江西省</span>
+                                <h3 class="text-xl font-semibold mb-2">部分山区发生山体滑坡</h3>
+                                <p class="text-gray-500 mb-2">2025年7月2日 - 7月5日</p>
+                                <p class="text-gray-600">江西省东北部山区因持续降雨引发多起山体滑坡，造成部分道路中断，3个村庄被围困，暂无人员伤亡报告。</p>
+                                <div class="mt-4">
+                                    <span class="inline-block px-2 py-1 bg-safe/10 text-safe text-xs rounded mr-2">已启动Ⅲ级应急响应</span>
+                                    <span class="inline-block px-2 py-1 bg-warning/10 text-warning text-xs rounded">转移群众8000余人</span>
+                                </div>
+                            </div>
+                            
+                            <!-- 时间点标记 -->
+                            <div class="absolute left-0 md:left-1/2 w-4 h-4 bg-primary rounded-full transform -translate-x-1/2 md:translate-x-[-0.5rem] z-10"></div>
+                            
+                            <div class="md:w-1/2 md:pl-12">
+                                <div class="rounded-lg overflow-hidden shadow-md">
+                                    <img src="images/江西暴雨.png" alt="河南强降雨情况" class="w-full h-48 object-cover">
+                                </div>
+                                <div class="mt-4 bg-gray-50 p-4 rounded-lg">
+                                    <h4 class="font-medium mb-2 flex items-center">
+                                        <i class="fa fa-lightbulb-o text-warning mr-2"></i>防护建议
+                                    </h4>
+                                    <p class="text-gray-600 text-sm">山区居民应密切关注预警信息，发现异常及时撤离。远离陡坡、沟谷等危险区域，不要在危岩下停留。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+            </div>
+        </section>
+
+<!-- 视频科普区 -->
+<section class="py-16 bg-white">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12">
+            <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">视频科普</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">通过视频直观学习巨灾预防知识与自救互救技能</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 视频1 - 地震互救 -->
+            <a href="https://www.kepuchina.cn/article/articleinfo?business_type=100&classify=2&ar_id=573105" target="_blank" class="block">
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md card-hover h-full">
+                    <div class="relative h-48">
+                        <img src="images/地震逃生.png" alt="地震互救" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center text-primary cursor-pointer hover:bg-white transition-colors">
+                                <i class="fa fa-play text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                            01:15
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg mb-2">地震自救互救指南</h3>
+                        <p class="text-gray-600 text-sm">学习地震发生时的正确躲避姿势和自救方法，以及如何安全救助他人。</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 视频2 - 洪水避险 -->
+            <a href="https://content-static.cctvnews.cctv.com/snow-book/video.html?item_id=14005374000932431091" target="_blank" class="block">
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md card-hover h-full">
+                    <div class="relative h-48">
+                        <img src="images/洪水逃生.png" alt="洪水逃生技巧" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center text-primary cursor-pointer hover:bg-white transition-colors">
+                                <i class="fa fa-play text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                            01:33
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg mb-2">洪水逃生实用技巧</h3>
+                        <p class="text-gray-600 text-sm">了解洪水来临时的逃生路线选择，以及如何利用身边物品制作救生工具。</p>
+                    </div>
+                </div>
+            </a>
+            
+            <!-- 视频3 - 台风防范 -->
+            <a href="https://weibo.com/tv/show/1034:5195189543960583" target="_blank" class="block">
+                <div class="bg-gray-50 rounded-xl overflow-hidden shadow-md card-hover h-full">
+                    <div class="relative h-48">
+                        <img src="images/台风防范.png" alt="台风防护措施" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center text-primary cursor-pointer hover:bg-white transition-colors">
+                                <i class="fa fa-play text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                            01:00
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="font-semibold text-lg mb-2">台风防范全攻略</h3>
+                        <p class="text-gray-600 text-sm">从预警识别到应急准备，全面了解台风来临前后的各项防范措施。</p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+        <!-- 分省指南 -->
+        <section id="provinces" class="py-12 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-dark mb-4">分省防护指南</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">根据河北、河南、山东、福建、江西五省地理特点和常见灾害类型，提供针对性防护知识</p>
+                </div>
+                
+                <!-- 省份选择器 -->
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <button class="province-btn active px-6 py-2 rounded-full bg-primary text-white font-medium" data-province="hebei">河北省</button>
+                    <button class="province-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-province="henan">河南省</button>
+                    <button class="province-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-province="shandong">山东省</button>
+                    <button class="province-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-province="fujian">福建省</button>
+                    <button class="province-btn px-6 py-2 rounded-full bg-gray-200 text-gray-700 font-medium hover:bg-gray-300" data-province="jiangxi">江西省</button>
+                </div>
+                
+                <!-- 省份内容 -->
+                <div class="province-content" id="hebei-content">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <img src="https://picsum.photos/id/1051/800/600" alt="河北省灾害预防" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                    <i class="fa fa-map-marker text-primary mr-2"></i>河北省 防护指南
+                                </h3>
+                                <p class="text-gray-600 mb-6">河北省地处华北平原，主要面临地震、暴雨洪涝、干旱等自然灾害威胁。</p>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-earthquake"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">地震防护</h4>
+                                            <p class="text-gray-600 text-sm">熟悉所在建筑物的应急疏散路线，准备应急包。地震发生时，迅速躲避在坚固家具下方，保护头部。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-tint"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">暴雨洪涝</h4>
+                                            <p class="text-gray-600 text-sm">关注气象预警，低洼地区居民提前做好转移准备。城市内涝时，远离地下车库、地下通道等易积水区域。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-sun-o"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">干旱应对</h4>
+                                            <p class="text-gray-600 text-sm">节约用水，合理安排农业灌溉。干旱期间注意森林防火，禁止野外用火。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                    <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="province-content hidden" id="henan-content">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <img src="https://picsum.photos/id/1055/800/600" alt="河南省灾害预防" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                    <i class="fa fa-map-marker text-primary mr-2"></i>河南省 防护指南
+                                </h3>
+                                <p class="text-gray-600 mb-6">河南省地形复杂，主要面临暴雨洪涝、干旱、地质灾害等自然灾害威胁。</p>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-tint"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">暴雨洪涝</h4>
+                                            <p class="text-gray-600 text-sm">学习识别洪水预警信号，熟悉附近的避难场所。暴雨期间避免前往河道、低洼地带等危险区域。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-mountain"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">地质灾害</h4>
+                                            <p class="text-gray-600 text-sm">山区居民注意防护滑坡、泥石流，雨季密切关注预警信息，发现异常及时撤离。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-sun-o"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">干旱应对</h4>
+                                            <p class="text-gray-600 text-sm">合理调配水资源，推广节水技术。干旱期间注意防暑降温，做好森林防火工作。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                    <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="province-content hidden" id="shandong-content">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <img src="https://picsum.photos/id/1053/800/600" alt="山东省灾害预防" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                    <i class="fa fa-map-marker text-primary mr-2"></i>山东省 防护指南
+                                </h3>
+                                <p class="text-gray-600 mb-6">山东省濒临渤海、黄海，主要面临地震、暴雨洪涝、风暴潮等自然灾害威胁。</p>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-earthquake"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">地震防护</h4>
+                                            <p class="text-gray-600 text-sm">了解房屋的抗震能力，制定家庭应急预案。地震发生时，迅速撤离到室外安全地带。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-tint"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">暴雨洪涝</h4>
+                                            <p class="text-gray-600 text-sm">雨季来临前清理排水设施，关注气象预警。城市内涝时，远离下水道、电力设备等危险区域。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-ship"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">风暴潮</h4>
+                                            <p class="text-gray-600 text-sm">沿海地区居民关注海洋预报，台风来临前加固渔船，撤离危险区域，避免出海作业。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                    <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="province-content hidden" id="fujian-content">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <img src="https://picsum.photos/id/1054/800/600" alt="福建省灾害预防" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                    <i class="fa fa-map-marker text-primary mr-2"></i>福建省 防护指南
+                                </h3>
+                                <p class="text-gray-600 mb-6">福建省地处东南沿海，主要面临台风、暴雨、地震、地质灾害等自然灾害威胁。</p>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-wind"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">台风防护</h4>
+                                            <p class="text-gray-600 text-sm">台风季节关注预警信息，加固门窗，准备应急物资。台风期间尽量留在室内，远离窗户。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-earthquake"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">地震防护</h4>
+                                            <p class="text-gray-600 text-sm">了解地震应急避难场所位置，学习互救技能。沿海地区还应防范地震引发的海啸。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-volcano"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">地质灾害</h4>
+                                            <p class="text-gray-600 text-sm">山区居民注意防护滑坡、泥石流，雨季避免在陡坡、沟谷附近停留，及时撤离危险区域。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                    <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="province-content hidden" id="jiangxi-content">
+                    <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div class="md:flex">
+                            <div class="md:w-1/2">
+                                <img src="https://picsum.photos/id/1056/800/600" alt="江西省灾害预防" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:w-1/2 p-8">
+                                <h3 class="text-2xl font-bold mb-4 flex items-center">
+                                    <i class="fa fa-map-marker text-primary mr-2"></i>江西省 防护指南
+                                </h3>
+                                <p class="text-gray-600 mb-6">江西省多山多水，主要面临暴雨洪涝、山体滑坡、泥石流等自然灾害威胁。</p>
+                                
+                                <div class="space-y-4">
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-tint"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">暴雨洪涝</h4>
+                                            <p class="text-gray-600 text-sm">关注中小河流洪水预警，居住在低洼地带的居民提前做好转移准备。远离河道、水库等危险区域。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-mountain"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">山体滑坡</h4>
+                                            <p class="text-gray-600 text-sm">识别滑坡前兆（如裂缝、异响等），雨季加强监测。发现危险立即向两侧稳定区域撤离。</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex">
+                                        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                                            <i class="fa fa-volcano"></i>
+                                        </div>
+                                        <div class="ml-4">
+                                            <h4 class="font-semibold mb-1">泥石流</h4>
+                                            <p class="text-gray-600 text-sm">沟谷两侧居民密切关注预警，暴雨期间不要在沟谷内停留。遇泥石流应向两侧高处撤离。</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-8">
+                                    <a href="#" class="text-primary font-medium inline-flex items-center hover:underline">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<!-- 巨灾知识问答游戏 -->
+<section id="quiz-game" class="min-h-screen py-16 bg-gray-50 flex flex-col">
+    <!-- 主容器 - 增大宽度并确保居中 -->
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 max-w-5xl flex-grow flex flex-col">
+        <!-- 标题区域 -->
+        <div class="text-center mb-12 mt-6">
+            <h2 class="text-[clamp(1.8rem,5vw,3rem)] font-bold text-gray-800 mb-6 leading-tight">巨灾知识知多少挑战</h2>
+            <p class="text-gray-600 text-lg max-w-3xl mx-auto leading-relaxed">
+                测试你的灾害防范知识，提高应急避险能力。通过这个互动问答，你可以学习到各种自然灾害的应对方法，
+                为可能发生的紧急情况做好准备。
+            </p>
+        </div>
+        
+        <div class="w-full mx-auto">
+            <!-- 游戏状态 -->
+            <div class="bg-white rounded-lg p-6 mb-10 flex flex-wrap justify-between items-center shadow-sm">
+                <div class="flex items-center text-lg">
+                    <span class="text-gray-600 mr-2">进度：</span>
+                    <span id="quiz-progress" class="font-medium text-blue-600">1/5</span>
+                </div>
+                <div class="flex items-center mt-3 sm:mt-0 text-lg">
+                    <span class="text-gray-600 mr-2">得分：</span>
+                    <span id="quiz-score" class="font-medium text-blue-600">0分</span>
+                </div>
+                <div class="ml-auto mt-3 sm:mt-0">
+                    <button id="restart-quiz" class="text-gray-600 hover:text-blue-600 transition-colors flex items-center text-base py-2 px-3">
+                        <i class="fa fa-refresh mr-2"></i> 重新开始
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 问题卡片  -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow mb-10 min-h-[500px] flex flex-col">
+                <div class="p-8 md:p-10 flex-grow">
+                    <div id="question-container">
+                        <h3 id="question-text" class="text-2xl md:text-3xl font-semibold mb-8 leading-tight">
+                            地震发生时，下列哪种做法是正确的？
+                        </h3>
+                        
+                        <div id="options-container" class="space-y-4">
+                            <button class="quiz-option w-full text-left p-5 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-lg leading-relaxed" data-correct="false">
+                                迅速跑到阳台上等待救援
+                            </button>
+                            <button class="quiz-option w-full text-left p-5 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-lg leading-relaxed" data-correct="true">
+                                躲在结实的桌子底下保护头部
+                            </button>
+                            <button class="quiz-option w-full text-left p-5 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-lg leading-relaxed" data-correct="false">
+                                立即乘电梯下楼逃生
+                            </button>
+                            <button class="quiz-option w-full text-left p-5 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-lg leading-relaxed" data-correct="false">
+                                赶紧收拾贵重物品再撤离
+                            </button>
+                        </div>
+                        
+                        <div id="explanation" class="mt-8 p-5 rounded-lg hidden bg-gray-50">
+                            <p class="text-gray-700 text-lg leading-relaxed"><strong>解析：</strong>地震发生时，应立即躲避在结实的家具下方，保护头部和颈部，待震动停止后再有序撤离。切勿乘坐电梯或在阳台停留。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 px-8 py-6 border-t flex justify-end">
+                    <button id="next-question" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg transition-colors hidden text-lg">
+                        下一题 <i class="fa fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 游戏结果 -->
+            <div id="quiz-result" class="bg-white rounded-xl shadow-lg p-8 md:p-10 text-center hidden min-h-[500px] flex flex-col items-center justify-center">
+                <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-8">
+                    <i class="fa fa-trophy text-4xl text-blue-600"></i>
+                </div>
+                <h3 class="text-3xl font-bold mb-4">挑战完成！</h3>
+                <p class="text-gray-600 mb-6 text-lg">你的得分是：<span id="final-score" class="text-blue-600 font-bold text-2xl">0</span>/100分</p>
+                <p id="result-message" class="text-gray-600 mb-10 max-w-2xl mx-auto text-lg leading-relaxed">
+                    继续学习灾害防范知识，提高自救能力！
+                </p>
+                <button id="play-again" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg transition-colors inline-flex items-center text-lg">
+                    <i class="fa fa-refresh mr-2"></i> 再玩一次
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // 题库数据
+    const quizQuestions = [
+        {
+            question: "地震发生时，下列哪种做法是正确的？",
+            options: [
+                "迅速跑到阳台上等待救援",
+                "躲在结实的桌子底下保护头部",
+                "立即乘电梯下楼逃生",
+                "赶紧收拾贵重物品再撤离"
+            ],
+            correct: 1,
+            explanation: "地震发生时，应立即躲避在结实的家具下方，保护头部和颈部，待震动停止后再有序撤离。切勿乘坐电梯或在阳台停留。"
+        },
+        {
+            question: "洪水来临时，应向什么方向逃生？",
+            options: [
+                "沿水流方向",
+                "地势较高的地方",
+                "地下室或地下车库",
+                "茂密的森林中"
+            ],
+            correct: 1,
+            explanation: "洪水来临时，应迅速向地势较高的地方转移，如屋顶、山坡等。切勿进入地下室、地下车库等低洼地带，也不要沿着水流方向逃跑。"
+        },
+        {
+            question: "台风预警信号中，哪种颜色表示最紧急？",
+            options: [
+                "蓝色",
+                "黄色",
+                "橙色",
+                "红色"
+            ],
+            correct: 3,
+            explanation: "我国台风预警信号分为四级，从低到高依次为蓝色、黄色、橙色和红色。红色预警表示预计24小时内平均风力可达12级以上，或阵风14级以上，需特别紧急防御。"
+        },
+        {
+            question: "发现山体滑坡迹象时，应向哪个方向撤离？",
+            options: [
+                "滑坡体上方",
+                "滑坡体下方",
+                "滑坡体两侧的稳定区域",
+                "顺着滑坡方向"
+            ],
+            correct: 2,
+            explanation: "发现山体滑坡迹象时，应立即向滑坡体两侧的稳定区域快速撤离。切勿沿滑坡方向逃跑或在滑坡体上停留，也不要试图跑到滑坡体的上方或下方躲避。"
+        },
+        {
+            question: "家庭应急包中不应包含下列哪项物品？",
+            options: [
+                "饮用水和压缩食品",
+                "手电筒和备用电池",
+                "贵重首饰和大量现金",
+                "急救药品和急救手册"
+            ],
+            correct: 2,
+            explanation: "家庭应急包应包含维持基本生存和处理紧急情况的物品，如饮用水、食品、手电筒、急救用品等。贵重物品并非应急必需品，且可能在疏散时成为负担。"
+        }
+    ];
+
+    // 游戏状态变量
+    let currentQuestion = 0;
+    let score = 0;
+    let answered = false;
+
+    // DOM 元素
+    const questionText = document.getElementById('question-text');
+    const optionsContainer = document.getElementById('options-container');
+    const explanation = document.getElementById('explanation');
+    const nextButton = document.getElementById('next-question');
+    const progressIndicator = document.getElementById('quiz-progress');
+    const scoreIndicator = document.getElementById('quiz-score');
+    const questionContainer = document.getElementById('question-container');
+    const quizResult = document.getElementById('quiz-result');
+    const finalScore = document.getElementById('final-score');
+    const resultMessage = document.getElementById('result-message');
+    const restartButton = document.getElementById('restart-quiz');
+    const playAgainButton = document.getElementById('play-again');
+
+    // 初始化问题
+    function initQuestion(index) {
+        const question = quizQuestions[index];
+        questionText.textContent = question.question;
+        
+        // 清空选项
+        optionsContainer.innerHTML = '';
+        
+        // 添加选项
+        question.options.forEach((option, i) => {
+            const button = document.createElement('button');
+            button.className = 'quiz-option w-full text-left p-5 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors text-lg leading-relaxed';
+            button.textContent = option;
+            button.dataset.correct = i === question.correct;
+            button.addEventListener('click', handleAnswer);
+            optionsContainer.appendChild(button);
+        });
+        
+        // 重置状态
+        explanation.classList.add('hidden');
+        nextButton.classList.add('hidden');
+        answered = false;
+    }
+
+    // 处理答案选择
+    function handleAnswer(e) {
+        if (answered) return;
+        
+        answered = true;
+        const selectedOption = e.target;
+        const isCorrect = selectedOption.dataset.correct === 'true';
+        
+        // 显示正确/错误状态
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.disabled = true;
+            if (option.dataset.correct === 'true') {
+                option.classList.add('bg-green-50', 'border-green-200');
+            }
+        });
+        
+        if (isCorrect) {
+            selectedOption.classList.add('bg-green-50', 'border-green-200');
+            score += 20;
+            scoreIndicator.textContent = `${score}分`;
+        } else {
+            selectedOption.classList.add('bg-red-50', 'border-red-200');
+        }
+        
+        // 显示解析和下一题按钮
+        explanation.innerHTML = `<p class="text-gray-700 text-lg leading-relaxed"><strong>解析：</strong>${quizQuestions[currentQuestion].explanation}</p>`;
+        explanation.classList.remove('hidden');
+        nextButton.classList.remove('hidden');
+    }
+
+    // 下一题
+    function nextQuestion() {
+        currentQuestion++;
+        if (currentQuestion < quizQuestions.length) {
+            progressIndicator.textContent = `${currentQuestion + 1}/${quizQuestions.length}`;
+            initQuestion(currentQuestion);
+        } else {
+            showResult();
+        }
+    }
+
+    // 显示结果
+    function showResult() {
+        questionContainer.classList.add('hidden');
+        quizResult.classList.remove('hidden');
+        finalScore.textContent = score;
+        
+        // 根据得分显示不同消息
+        if (score === 100) {
+            resultMessage.textContent = "太棒了！你对巨灾防范知识了如指掌！继续保持这种学习态度，关键时刻能保护自己和他人。";
+        } else if (score >= 60) {
+            resultMessage.textContent = "不错哦！你已经掌握了基本的灾害防范知识，但还有提升空间。继续学习可以让你在紧急情况下更加从容。";
+        } else {
+            resultMessage.textContent = "继续学习灾害防范知识，提高自救能力，下次一定能取得更好的成绩！每多学一点知识，在灾害面前就多一分安全。";
+        }
+    }
+
+    // 重置游戏
+    function resetGame() {
+        currentQuestion = 0;
+        score = 0;
+        progressIndicator.textContent = `1/${quizQuestions.length}`;
+        scoreIndicator.textContent = "0分";
+        questionContainer.classList.remove('hidden');
+        quizResult.classList.add('hidden');
+        initQuestion(currentQuestion);
+    }
+
+    // 事件监听
+    nextButton.addEventListener('click', nextQuestion);
+    restartButton.addEventListener('click', resetGame);
+    playAgainButton.addEventListener('click', resetGame);
+
+    // 初始化游戏
+    initQuestion(currentQuestion);
+</script>
+
+
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-shield text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">巨灾防范知识平台</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">向公众普及巨灾预防知识，提高防灾减灾意识，自学互救能力。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-wechat text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#knowledge" class="text-gray-400 hover:text-white transition-colors">防护知识</a></li>
+                        <li><a href="#disasters" class="text-gray-400 hover:text-white transition-colors">灾害动态</a></li>
+                        <li><a href="#provinces" class="text-gray-400 hover:text-white transition-colors">分省指南</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-white transition-colors">关于我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">应急资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="https://www.mem.gov.cn/" target="_blank" class="text-gray-400 hover:text-white transition-colors">国家应急管理部</a></li>
+                        <li><a href="https://www.ndrcc.gov.cn/" target="_blank" class="text-gray-400 hover:text-white transition-colors">国家减灾中心</a></li>
+                        <li><a href="https://www.dizhenku.cn/" target="_blank" class="text-gray-400 hover:text-white transition-colors">中国地震科普网</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">订阅更新</h4>
+                    <p class="text-gray-400 mb-4">订阅我们，及时获取最新灾害信息和防护知识。</p>
+                        <input type="email" placeholder="您的邮箱地址" class="px-4 py-2 rounded-l-lg w-full focus:outline-none text-gray-800">
+                        <button type="submit" class="bg-primary hover:bg-primary/90 px-4 py-2 rounded-r-lg transition-colors">
+                            <i class="fa fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-10 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2025 巨灾防范知识平台 版权所有</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">隐私政策</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">使用条款</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">网站地图</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-300 opacity-0 invisible">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // 移动端菜单
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
+            } else {
+                menuBtn.innerHTML = '<i class="fa fa-times text-xl"></i>';
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        menuBtn.innerHTML = '<i class="fa fa-bars text-xl"></i>';
+                    }
+                }
+            });
+        });
+        
+        // 省份切换
+        const provinceBtns = document.querySelectorAll('.province-btn');
+        const provinceContents = document.querySelectorAll('.province-content');
+        
+        provinceBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有按钮的active类
+                provinceBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-primary', 'text-white');
+                    b.classList.add('bg-gray-200', 'text-gray-700');
+                });
+                
+                // 给当前点击的按钮添加active类
+                btn.classList.add('active', 'bg-primary', 'text-white');
+                btn.classList.remove('bg-gray-200', 'text-gray-700');
+                
+                // 隐藏所有内容
+                provinceContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // 显示对应内容
+                const province = btn.getAttribute('data-province');
+                document.getElementById(`${province}-content`).classList.remove('hidden');
+            });
+        });
+        
+        // 回到顶部按钮
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 通知滚动
+        const noticeTicker = document.getElementById('noticeTicker');
+        let tickerPosition = 0;
+        const tickerSpeed = 1;
+        
+        function animateTicker() {
+            tickerPosition -= tickerSpeed;
+            if (tickerPosition < -noticeTicker.offsetWidth / 2) {
+                tickerPosition = 0;
+            }
+            noticeTicker.style.transform = `translateX(${tickerPosition}px)`;
+            requestAnimationFrame(animateTicker);
+        }
+        
+        animateTicker();
+
+    </script>
+</body>
+</html>
+    </doubaocanvas-part></doubaocanvas>
